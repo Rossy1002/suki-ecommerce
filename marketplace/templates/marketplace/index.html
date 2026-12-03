@@ -1943,14 +1943,93 @@
                 box-sizing: border-box;
             }
 
-            /* Para hindi maipit ang Shopping Cart at Orders tables */
-            table {
-                display: block;
-                width: 100%;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-                white-space: nowrap;
+            /* Responsive Stacked Card Tables para hindi putol sa Tablet at Phone */
+            .panel, .panel-box, .sold-out-cart-panel {
+                padding: 1rem !important;
+                overflow: hidden;
             }
+            table, thead, tbody, th, td, tr {
+                display: block;
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box;
+                white-space: normal !important;
+            }
+            thead {
+                display: none !important;
+            }
+            tbody tr {
+                background: #ffffff;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 12px;
+                margin-bottom: 12px;
+                box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+            }
+            tbody tr:last-child {
+                margin-bottom: 0;
+            }
+            tbody td {
+                border-bottom: 1px solid #f1f5f9;
+                padding: 8px 4px !important;
+                text-align: left !important;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                word-break: break-word;
+                overflow-wrap: anywhere;
+            }
+            tbody td:last-child {
+                border-bottom: none;
+                padding-bottom: 2px !important;
+                justify-content: flex-start;
+            }
+            tbody td[colspan] {
+                display: block;
+                text-align: center !important;
+                padding: 16px 8px !important;
+            }
+            .item-thumb-cell {
+                width: 100%;
+                min-width: 0;
+                align-items: flex-start;
+            }
+            .item-thumb-cell > div {
+                min-width: 0;
+                flex: 1;
+            }
+            .item-thumb-cell strong, .item-thumb-cell span {
+                white-space: normal !important;
+                word-break: break-word;
+                overflow-wrap: anywhere;
+            }
+            /* Cart specific labels on mobile/tablet */
+            #cartBody td:nth-child(1) { justify-content: flex-start; padding-top: 2px !important; }
+            #cartBody td:nth-child(1)::after { content: "Select item for checkout"; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+            #cartBody td:nth-child(3)::before { content: "Size / Format:"; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+            #cartBody td:nth-child(4)::before { content: "Unit Price:"; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+            #cartBody td:nth-child(5)::before { content: "Quantity:"; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+            #cartBody td:nth-child(6)::before { content: "Subtotal:"; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+
+            /* Wishlist specific labels on mobile/tablet */
+            #wishlistBody td:nth-child(2)::before { content: "Saved On:"; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+
+            /* Customer Orders (Pending & Completed) specific labels on mobile/tablet */
+            #customerPendingBody td:nth-child(1)::before,
+            #customerCompletedBody td:nth-child(1)::before { content: "Tracking:"; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+            #customerPendingBody td:nth-child(3)::before,
+            #customerCompletedBody td:nth-child(3)::before { content: "Paid:"; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+            #customerPendingBody td:nth-child(4)::before,
+            #customerCompletedBody td:nth-child(4)::before { content: "Status:"; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+
+            /* Overview Seller Orders specific labels on mobile/tablet */
+            #overviewSellerOrders td:nth-child(1)::before { content: "Order:"; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+            #overviewSellerOrders td:nth-child(2)::before { content: "Product:"; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+            #overviewSellerOrders td:nth-child(3)::before { content: "Size:"; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+            #overviewSellerOrders td:nth-child(4)::before { content: "Status:"; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+            #overviewSellerOrders td:nth-child(5)::before { content: "Payout:"; font-size: 0.76rem; color: var(--muted); font-weight: 700; }
         }
 
         /* Extra small screens (Phones) */
@@ -2249,7 +2328,7 @@
 
 <footer class="suki-blue-footer">
     <a class="suki-footer-brand" onclick="showGuestView('landing'); window.scrollTo({top:0, behavior:'smooth'});">
-        <span class="suki-footer-logo-box"><img src="/media/suki_logo.png?v=2" alt="Suki Logo"></span>
+        <span class="suki-footer-logo-box"><img src="{% static 'images/suki_logo.png' %}" alt="Suki Logo" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%231638a6%22/%3E%3Cpath d=%22M20 24h24l3 24H17l3-24z%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M25 24v-4a7 7 0 0 1 14 0v4%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M14 43c10 7 26 7 36-2%22 fill=%22none%22 stroke=%22%23e07a00%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3C/svg%3E';"></span>
         <span>Suki</span>
     </a>
     <div class="suki-footer-tagline">Useful digital things, made close to home.</div>
@@ -7042,7 +7121,7 @@
     }
 
     document.querySelectorAll('.logo-icon').forEach(el => {
-        el.innerHTML = `<img src="/media/suki_logo.png?v=2" alt="Suki Logo">`;
+        el.innerHTML = `<img src="{% static 'images/suki_logo.png' %}" alt="Suki Logo" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231638a6'/%3E%3Cpath d='M20 24h24l3 24H17l3-24z' fill='%23ffffff'/%3E%3Cpath d='M25 24v-4a7 7 0 0 1 14 0v4' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M14 43c10 7 26 7 36-2' fill='none' stroke='%23e07a00' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E';">`;
     });
 
     if (isAuth) {
