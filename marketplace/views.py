@@ -12,6 +12,8 @@ from rest_framework import viewsets, permissions, status
 from rest_framework.decorators import action, api_view, permission_classes
 from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from rest_framework.response import Response
+from django.views.decorators.cache import cache_control
+from django.utils.decorators import method_decorator
 from .models import User, DigitalProduct, ProductImage, Wishlist, CartItem, Order, Review, SupportTicket
 from .serializers import (
     UserSerializer, ProductSerializer, WishlistSerializer,
@@ -112,14 +114,25 @@ def storefront_view(request):
     return render(request, 'marketplace/index.html')
 
 
+@cache_control(public=True, max_age=30, s_maxage=300, stale_while_revalidate=600)
 @api_view(['GET'])
 @permission_classes([permissions.AllowAny])
 def public_shops_api(request):
     """Public endpoint so guests can view Featured Seller Shops without logging in (excludes drafts)."""
     sellers = User.objects.filter(role='seller', is_superuser=False).order_by('id')
+    all_products = (
+        DigitalProduct.objects.filter(seller__in=sellers, is_draft=False)
+        .select_related('seller')
+        .prefetch_related('extra_images', 'reviews')
+        .order_by('-id')
+    )
+    products_by_seller = {}
+    for p in all_products:
+        products_by_seller.setdefault(p.seller_id, []).append(p)
+
     result = []
     for s in sellers:
-        prods = DigitalProduct.objects.filter(seller=s, is_draft=False).order_by('-id')
+        prods = products_by_seller.get(s.id, [])
         result.append({
             "id": s.id,
             "username": s.username,
@@ -136,6 +149,7 @@ def public_shops_api(request):
     return Response(result)
 
 
+@cache_control(public=True, max_age=300, s_maxage=3600)
 @api_view(['GET'])
 @permission_classes([permissions.AllowAny])
 def currency_rates_api(request):
@@ -164,11 +178,13 @@ class ProductViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         user = self.request.user
+        base_qs = DigitalProduct.objects.select_related('seller').prefetch_related('extra_images', 'reviews')
+
         # Only the owning seller can see their own drafts; guests and customers only see published listings
         if user.is_authenticated and getattr(user, 'role', '') == 'seller':
-            qs = DigitalProduct.objects.filter(Q(is_draft=False) | Q(seller=user)).order_by('-id')
+            qs = base_qs.filter(Q(is_draft=False) | Q(seller=user)).order_by('-id')
         else:
-            qs = DigitalProduct.objects.filter(is_draft=False).order_by('-id')
+            qs = base_qs.filter(is_draft=False).order_by('-id')
 
         search = self.request.query_params.get('search')
         category = self.request.query_params.get('category')
@@ -177,6 +193,15 @@ class ProductViewSet(viewsets.ModelViewSet):
         if category and category != 'All':
             qs = qs.filter(category__icontains=category)
         return qs
+
+    def list(self, request, *args, **kwargs):
+        response = super().list(request, *args, **kwargs)
+        # Cache public guest product list at Vercel Edge CDN for fast loading
+        if not request.user.is_authenticated:
+            response['Cache-Control'] = 'public, max-age=30, s-maxage=300, stale-while-revalidate=600'
+        else:
+            response['Cache-Control'] = 'private, no-cache'
+        return response
 
     def _save_direct_delivery_file(self):
         delivery_file = self.request.FILES.get('delivery_file')
