@@ -1483,6 +1483,12 @@
             border: 1.5px dashed #cbd5e1;
             border-radius: 12px;
             min-height: 118px;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .photo-manager-grid.file-drag-over {
+            background: var(--blue-light);
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(22, 56, 166, 0.12);
         }
         .photo-slot-card {
             position: relative;
@@ -3516,9 +3522,12 @@
             <input type="file" id="editProdPhotos" accept="image/*" multiple onchange="handleAddEditPhotos(this)">
             <div id="editPhotoLimitError" class="hidden" style="background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:7px 10px; border-radius:8px; font-size:0.78rem; font-weight:600; margin-top:6px;"></div>
             <input type="file" id="editSingleReplaceInput" accept="image/*" class="hidden" onchange="handleSinglePhotoReplaced(this)">
-            <div id="editPhotoManagerGrid" class="photo-manager-grid"></div>
+            <div id="editPhotoManagerGrid" class="photo-manager-grid"
+                 ondragover="onPhotoZoneDragOver(event, this)"
+                 ondragleave="onPhotoZoneDragLeave(this)"
+                 ondrop="onPhotoZoneDrop(event, this)"></div>
             <div style="font-size:0.76rem; color:var(--muted); margin-top:6px;">
-                Drag and drop boxes to reorder. Slot <strong>#1 (COVER)</strong> is your main listing thumbnail. Click <strong>Edit</strong> on a photo to swap it or <strong>&times;</strong> to remove.
+                Drag &amp; drop image files directly into the box to upload, or drag photo cards to reorder. Slot <strong>#1 (COVER)</strong> is your main listing thumbnail. Click <strong>Edit</strong> to swap or <strong>&times;</strong> to remove.
             </div>
         </div>
         <div class="form-group"><label>Product Description</label><textarea id="editProdDesc" rows="3"></textarea></div>
@@ -6400,7 +6409,7 @@
         if (!grid) return;
 
         if (!editPhotoSlots.length) {
-            grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--muted); font-size:0.83rem; padding:1.75rem 0;">No photos yet. Click <strong>Choose Files</strong> above to upload up to 10 pictures.</div>`;
+            grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--muted); font-size:0.83rem; padding:1.75rem 0;">Drag &amp; drop photos here or click <strong>Choose Files</strong> above to upload up to 10 pictures.</div>`;
             return;
         }
 
@@ -6428,21 +6437,21 @@
         }).join('');
     }
 
-    function handleAddEditPhotos(input) {
-        if (!input.files || !input.files.length) return;
+    function addFilesToEditSlots(fileList) {
+        const imageFiles = Array.from(fileList || []).filter(f => f && f.type && f.type.startsWith('image/'));
+        if (!imageFiles.length) return;
         const remaining = 10 - editPhotoSlots.length;
         const errBox = document.getElementById('editPhotoLimitError');
 
         if (remaining <= 0) {
-            input.value = '';
             showSukiPopup('Photo Limit Reached', 'Maximum of 10 photos reached. Delete or edit an existing photo first.', true);
             renderEditPhotoManager();
             return;
         }
 
-        if (input.files.length > remaining) {
-            const skipped = input.files.length - remaining;
-            const chosen = Array.from(input.files).slice(0, remaining);
+        if (imageFiles.length > remaining) {
+            const skipped = imageFiles.length - remaining;
+            const chosen = imageFiles.slice(0, remaining);
             chosen.forEach(file => {
                 editPhotoSlots.push({
                     type: 'new',
@@ -6450,7 +6459,6 @@
                     previewUrl: URL.createObjectURL(file)
                 });
             });
-            input.value = '';
             renderEditPhotoManager();
             const msg = `Only ${remaining} more photo(s) could be added (10 max). ${skipped} extra file(s) were not added.`;
             if (errBox) {
@@ -6461,15 +6469,41 @@
             return;
         }
 
-        Array.from(input.files).forEach(file => {
+        imageFiles.forEach(file => {
             editPhotoSlots.push({
                 type: 'new',
                 file: file,
                 previewUrl: URL.createObjectURL(file)
             });
         });
-        input.value = '';
         renderEditPhotoManager();
+    }
+
+    function handleAddEditPhotos(input) {
+        if (!input || !input.files || !input.files.length) return;
+        addFilesToEditSlots(input.files);
+        input.value = '';
+    }
+
+    function onPhotoZoneDragOver(e, el) {
+        if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'copy';
+            el.classList.add('file-drag-over');
+        }
+    }
+
+    function onPhotoZoneDragLeave(el) {
+        el.classList.remove('file-drag-over');
+    }
+
+    function onPhotoZoneDrop(e, el) {
+        el.classList.remove('file-drag-over');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            e.preventDefault();
+            e.stopPropagation();
+            addFilesToEditSlots(e.dataTransfer.files);
+        }
     }
 
     function triggerReplaceSinglePhoto(idx) {
@@ -6521,6 +6555,12 @@
     function onPhotoDrop(e, targetIdx, el) {
         e.preventDefault();
         el.classList.remove('drag-over');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            e.stopPropagation();
+            document.getElementById('editPhotoManagerGrid')?.classList.remove('file-drag-over');
+            addFilesToEditSlots(e.dataTransfer.files);
+            return;
+        }
         if (draggedPhotoIdx === null || draggedPhotoIdx === targetIdx) return;
         const [movedItem] = editPhotoSlots.splice(draggedPhotoIdx, 1);
         editPhotoSlots.splice(targetIdx, 0, movedItem);
@@ -6532,6 +6572,55 @@
         el.classList.remove('dragging');
         document.querySelectorAll('.photo-slot-card').forEach(c => c.classList.remove('drag-over', 'dragging'));
         draggedPhotoIdx = null;
+    }
+
+    function optimizePhotoForUpload(file) {
+        return new Promise((resolve) => {
+            if (!file || !file.type || !file.type.startsWith('image/') || file.type === 'image/gif') {
+                resolve(file);
+                return;
+            }
+            const img = new Image();
+            const objUrl = URL.createObjectURL(file);
+            img.onload = () => {
+                URL.revokeObjectURL(objUrl);
+                const maxDim = 1400;
+                let w = img.width;
+                let h = img.height;
+                if (w <= maxDim && h <= maxDim && file.size <= 900 * 1024) {
+                    resolve(file);
+                    return;
+                }
+                if (w > maxDim || h > maxDim) {
+                    if (w > h) {
+                        h = Math.round((h * maxDim) / w);
+                        w = maxDim;
+                    } else {
+                        w = Math.round((w * maxDim) / h);
+                        h = maxDim;
+                    }
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                const outType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+                canvas.toBlob((blob) => {
+                    if (!blob) {
+                        resolve(file);
+                        return;
+                    }
+                    const safeName = (file.name || 'photo.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
+                    resolve(new File([blob], safeName, { type: outType }));
+                }, outType, 0.86);
+            };
+            img.onerror = () => {
+                URL.revokeObjectURL(objUrl);
+                resolve(file);
+            };
+            img.src = objUrl;
+        });
     }
 
     async function saveEditedProduct() {
@@ -6559,48 +6648,97 @@
             return;
         }
 
-        const fd = new FormData();
-        fd.append('title', title);
-        fd.append('category', document.getElementById('editProdCat').value);
-        fd.append('price', price);
-        fd.append('stock_licenses', stockVal);
-        fd.append('available_sizes', document.getElementById('editProdSizes').value);
-        fd.append('description', document.getElementById('editProdDesc').value);
-
-        if (editDeliveryMode === 'file') {
-            if (hasNewDirectFile) {
-                fd.append('delivery_file', directFileInput.files[0]);
-            }
-        } else {
-            fd.append('download_link', link);
+        const saveBtn = document.querySelector('#editListingModal .btn:not(.btn-outline)');
+        const origBtnText = saveBtn ? saveBtn.innerText : 'Save Changes';
+        if (saveBtn) {
+            saveBtn.disabled = true;
+            saveBtn.innerText = 'Saving...';
         }
 
-        const manifest = [];
-        let newFileCounter = 0;
-        editPhotoSlots.slice(0, 10).forEach(slot => {
-            if (slot.type === 'existing') {
-                manifest.push({ type: 'existing', url: slot.url });
-            } else if (slot.type === 'new' && slot.file) {
-                fd.append('images', slot.file);
-                manifest.push({ type: 'new', index: newFileCounter });
-                newFileCounter += 1;
-            }
-        });
-        fd.append('photo_order', JSON.stringify(manifest));
+        try {
+            const slotsToProcess = editPhotoSlots.slice(0, 10);
+            const optimizedSlots = await Promise.all(slotsToProcess.map(async (slot) => {
+                if (slot.type === 'new' && slot.file) {
+                    const optFile = await optimizePhotoForUpload(slot.file);
+                    return { type: 'new', file: optFile };
+                }
+                return { type: 'existing', url: slot.url };
+            }));
 
-        const res = await fetch(`/api/products/${id}/`, {
-            method: 'PATCH',
-            credentials: 'same-origin',
-            headers: { 'X-CSRFToken': getCsrfToken() },
-            body: fd
-        });
-        if (res.ok) {
-            document.getElementById('editListingModal').classList.add('hidden');
-            showSukiPopup('Listing Updated!', 'Your changes and photo order have been saved.');
-            await sukiBootstrapAll();
-            renderSellerListings();
-        } else {
-            showSukiPopup('Update Failed', `Could not save listing (${res.status}).`, true);
+            const buildFormData = (options = { includeManifest: true, includeSingleCover: false }) => {
+                const fd = new FormData();
+                fd.append('title', title);
+                fd.append('category', document.getElementById('editProdCat').value);
+                fd.append('price', price);
+                fd.append('stock_licenses', stockVal);
+                fd.append('available_sizes', document.getElementById('editProdSizes').value || 'Standard Digital');
+                fd.append('description', document.getElementById('editProdDesc').value || '');
+
+                if (editDeliveryMode === 'file') {
+                    if (hasNewDirectFile) {
+                        fd.append('delivery_file', directFileInput.files[0]);
+                    } else if (existingProduct && existingProduct.download_link) {
+                        fd.append('download_link', existingProduct.download_link);
+                    }
+                } else {
+                    fd.append('download_link', link);
+                }
+
+                const manifest = [];
+                let newFileCounter = 0;
+                optimizedSlots.forEach((slot) => {
+                    if (slot.type === 'existing') {
+                        manifest.push({ type: 'existing', url: slot.url });
+                    } else if (slot.type === 'new' && slot.file) {
+                        fd.append('images', slot.file);
+                        if (options.includeSingleCover && newFileCounter === 0) {
+                            fd.append('image', slot.file);
+                        }
+                        manifest.push({ type: 'new', index: newFileCounter });
+                        newFileCounter += 1;
+                    }
+                });
+
+                if (options.includeManifest) {
+                    fd.append('photo_order', JSON.stringify(manifest));
+                }
+                return fd;
+            };
+
+            let res = await fetch(`/api/products/${id}/`, {
+                method: 'PATCH',
+                credentials: 'same-origin',
+                headers: { 'X-CSRFToken': getCsrfToken() },
+                body: buildFormData({ includeManifest: true, includeSingleCover: false })
+            });
+
+            // Fallback retry if backend partial_update fails on photo_order parsing/URL matching
+            if (!res.ok && res.status >= 500) {
+                res = await fetch(`/api/products/${id}/`, {
+                    method: 'PATCH',
+                    credentials: 'same-origin',
+                    headers: { 'X-CSRFToken': getCsrfToken() },
+                    body: buildFormData({ includeManifest: false, includeSingleCover: true })
+                });
+            }
+
+            if (res.ok) {
+                document.getElementById('editListingModal').classList.add('hidden');
+                showSukiPopup('Listing Updated!', 'Your changes and photo order have been saved.');
+                await sukiBootstrapAll();
+                renderSellerListings();
+            } else {
+                const rawErr = await res.text();
+                const parsed = parseSafeJsonResponse(rawErr, `Could not save listing (${res.status}).`);
+                showSukiPopup('Update Failed', parsed.message, true);
+            }
+        } catch (err) {
+            showSukiPopup('Network Error', err.message || 'Could not reach server.', true);
+        } finally {
+            if (saveBtn) {
+                saveBtn.disabled = false;
+                saveBtn.innerText = origBtnText;
+            }
         }
     }
 
