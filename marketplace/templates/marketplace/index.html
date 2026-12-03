@@ -3006,7 +3006,9 @@
                     <div style="display:flex; align-items:center; gap:1.35rem; flex-wrap:wrap; position:relative; z-index:2;">
                         <div style="position:relative;">
                             <div class="cust-avatar-ring" id="custProfileAvatarBox" onclick="document.getElementById('custAvatarInput').click()" title="Click to upload profile photo">
-                                {% if user.shop_logo %}
+                                {% if user.effective_logo %}
+                                    <img src="{{ user.effective_logo }}" alt="{{ user.username }}">
+                                {% elif user.shop_logo %}
                                     <img src="{{ user.shop_logo.url }}" alt="{{ user.username }}">
                                 {% else %}
                                     {{ user.first_name|default:user.username|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}
@@ -3696,7 +3698,7 @@
 
     function normalizeMediaUrl(url) {
         if (!url) return '';
-        if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('blob:') || url.startsWith('/')) return url;
+        if (url.startsWith('data:') || url.startsWith('http://') || url.startsWith('https://') || url.startsWith('blob:') || url.startsWith('/')) return url;
         return '/' + url;
     }
 
@@ -4701,12 +4703,12 @@
         if (locEl) locEl.innerText = `📍 ${locParts.join(', ') || 'Philippines'}`;
 
         const avatarBox = document.getElementById('custProfileAvatarBox');
-        const avatarUrl = u.effective_logo || u.shop_logo;
+        const avatarUrl = u.effective_logo || u.shop_logo_url || u.shop_logo;
+        const initials = ((u.first_name || u.username || 'C')[0] + (u.last_name ? u.last_name[0] : '')).toUpperCase();
         if (avatarBox) {
             if (avatarUrl) {
-                avatarBox.innerHTML = `<img src="${normalizeMediaUrl(avatarUrl)}" alt="${escapeHtml(fullName)}">`;
+                avatarBox.innerHTML = `<img src="${normalizeMediaUrl(avatarUrl)}" alt="${escapeHtml(fullName)}" onerror="this.parentElement.textContent='${escapeHtml(initials)}'">`;
             } else {
-                const initials = ((u.first_name || u.username || 'C')[0] + (u.last_name ? u.last_name[0] : '')).toUpperCase();
                 avatarBox.innerText = initials;
             }
         }
@@ -4959,11 +4961,16 @@
             body: fd
         });
         if (res.ok) {
+            const savedData = await res.json().catch(() => null);
             closeSellerProfileSettingsModal();
             const hintEl = document.getElementById('custAvatarFileHint');
             if (hintEl) hintEl.innerText = '';
             const custAvIn = document.getElementById('custAvatarInput');
             if (custAvIn) custAvIn.value = '';
+            if (savedData && typeof savedData === 'object') {
+                syncCustomerProfileAndWallet(savedData);
+                syncSellerDashboardShopProfile(savedData);
+            }
             await loadProfile();
             await sukiBootstrapAll();
             showSukiPopup('Profile Saved!', 'Your profile changes have been saved.');
