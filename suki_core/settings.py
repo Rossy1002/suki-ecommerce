@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 env_path = BASE_DIR / '.env'
@@ -8,10 +9,12 @@ if env_path.exists():
         if '=' in line and not line.strip().startswith('#'):
             k, v = line.strip().split('=', 1)
             os.environ.setdefault(k, v.strip('"\''))
+
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-suki-demo-key-change-in-prod')
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 ALLOWED_HOSTS = ['*']
 CSRF_TRUSTED_ORIGINS = [
+    "https://*.vercel.app",
     "https://*.app.github.dev",
     "http://localhost:8000",
     "http://127.0.0.1:8000",
@@ -69,11 +72,15 @@ TEMPLATES = [
 WSGI_APPLICATION = 'suki_core.wsgi.application'
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=0,
+        ssl_require=True if os.environ.get('DATABASE_URL') else False
+    )
 }
+
+if os.environ.get('DATABASE_URL'):
+    DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
 
 AUTH_USER_MODEL = 'marketplace.User'
 LANGUAGE_CODE = 'en-us'
@@ -120,7 +127,7 @@ SOCIALACCOUNT_PROVIDERS = {
     }
 }
 
-if os.environ.get('CODESPACES'):
+if os.environ.get('CODESPACES') or os.environ.get('VERCEL'):
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     USE_X_FORWARDED_HOST = True
     ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
