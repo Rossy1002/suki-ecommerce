@@ -1,3 +1,4 @@
+{% load static %}
 {% load socialaccount %}
 <!DOCTYPE html>
 <html lang="en">
@@ -5,6 +6,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Suki — Digital Product Marketplace</title>
+    <link rel="icon" type="image/png" href="{% static 'images/suki_logo.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'images/suki_logo.png' %}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Suki">
+    <meta name="theme-color" content="#1638a6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -6959,10 +6965,6 @@
     document.querySelectorAll('.logo-icon').forEach(el => {
         el.innerHTML = `<img src="/media/suki_logo.png?v=2" alt="Suki Logo">`;
     });
-    const fav = document.createElement('link');
-    fav.rel = 'icon';
-    fav.href = '/media/suki_logo.png?v=2';
-    document.head.appendChild(fav);
 
     if (isAuth) {
         let initialTab = '';
