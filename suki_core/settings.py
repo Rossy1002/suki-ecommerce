@@ -26,7 +26,6 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'cloudinary_storage',
     'django.contrib.staticfiles',
     'cloudinary',
     'django.contrib.sites',
@@ -110,7 +109,6 @@ if os.environ.get('CLOUDINARY_CLOUD_NAME'):
             "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
         },
     }
-    STATICFILES_STORAGE = "django.contrib.staticfiles.storage.StaticFilesStorage"
 else:
     MEDIA_URL = '/media/'
     MEDIA_ROOT = BASE_DIR / 'media'
@@ -158,4 +156,3 @@ if os.environ.get('CODESPACES') or os.environ.get('VERCEL'):
     ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
 else:
     ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'http'
-```[cite: 30]
