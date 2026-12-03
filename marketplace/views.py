@@ -17,7 +17,8 @@ from django.utils.decorators import method_decorator
 from .models import User, DigitalProduct, ProductImage, Wishlist, CartItem, Order, Review, SupportTicket
 from .serializers import (
     UserSerializer, ProductSerializer, WishlistSerializer,
-    CartItemSerializer, OrderSerializer, ReviewSerializer, SupportTicketSerializer
+    CartItemSerializer, OrderSerializer, ReviewSerializer, SupportTicketSerializer,
+    _file_to_data_url, _resolve_image_field
 )
 
 
@@ -101,9 +102,9 @@ def api_register_view(request):
         shop_or_bio=''
     )
     if 'shop_logo' in request.FILES:
-        user.shop_logo = request.FILES['shop_logo']
+        user.shop_logo.name = _file_to_data_url(request.FILES['shop_logo'])
     if 'shop_banner' in request.FILES:
-        user.shop_banner = request.FILES['shop_banner']
+        user.shop_banner.name = _file_to_data_url(request.FILES['shop_banner'])
     user.save()
 
     login(request, user, backend='django.contrib.auth.backends.ModelBackend')
@@ -133,13 +134,14 @@ def public_shops_api(request):
     result = []
     for s in sellers:
         prods = products_by_seller.get(s.id, [])
+        resolved_banner = _resolve_image_field(s.shop_banner)
         result.append({
             "id": s.id,
             "username": s.username,
             "shop_name": s.shop_name or s.username,
             "shop_tagline": s.shop_tagline or "DIGITAL CREATOR SHOP",
-            "shop_banner_url": s.shop_banner.url if s.shop_banner else s.shop_banner_url,
-            "shop_logo_url": s.shop_logo.url if s.shop_logo else "",
+            "shop_banner_url": resolved_banner if resolved_banner else s.shop_banner_url,
+            "shop_logo_url": _resolve_image_field(s.shop_logo),
             "bio": s.shop_or_bio,
             "location": ", ".join([x for x in [s.city, s.region, s.country] if x]),
             "sales_count": s.sales_count,

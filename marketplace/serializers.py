@@ -1,5 +1,24 @@
+import base64
 from rest_framework import serializers
 from .models import User, DigitalProduct, ProductImage, Wishlist, CartItem, Order, Review, SupportTicket
+
+
+def _file_to_data_url(uploaded_file):
+    encoded = base64.b64encode(uploaded_file.read()).decode('utf-8')
+    mime = getattr(uploaded_file, 'content_type', None) or 'image/jpeg'
+    return f"data:{mime};base64,{encoded}"
+
+
+def _resolve_image_field(file_field):
+    if not file_field or not getattr(file_field, 'name', ''):
+        return ''
+    name = file_field.name
+    if name.startswith(('data:', 'http://', 'https://', '/')):
+        return name
+    try:
+        return file_field.url
+    except Exception:
+        return name
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -18,10 +37,32 @@ class UserSerializer(serializers.ModelSerializer):
         read_only_fields = ['username', 'role', 'suki_wallet_balance']
 
     def get_effective_banner(self, obj):
-        return obj.shop_banner.url if obj.shop_banner else obj.shop_banner_url
+        resolved = _resolve_image_field(obj.shop_banner)
+        return resolved if resolved else obj.shop_banner_url
 
     def get_effective_logo(self, obj):
-        return obj.shop_logo.url if obj.shop_logo else ''
+        return _resolve_image_field(obj.shop_logo)
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        data['shop_logo'] = self.get_effective_logo(instance) or None
+        data['shop_banner'] = _resolve_image_field(instance.shop_banner) or None
+        return data
+
+    def update(self, instance, validated_data):
+        logo_file = validated_data.pop('shop_logo', None)
+        banner_file = validated_data.pop('shop_banner', None)
+
+        for attr, value in validated_data.items():
+            setattr(instance, attr, value)
+
+        if logo_file is not None:
+            instance.shop_logo.name = _file_to_data_url(logo_file)
+        if banner_file is not None:
+            instance.shop_banner.name = _file_to_data_url(banner_file)
+
+        instance.save()
+        return instance
 
 
 class ReviewSerializer(serializers.ModelSerializer):
@@ -78,10 +119,10 @@ class ProductSerializer(serializers.ModelSerializer):
     def get_gallery(self, obj):
         pics = []
         if obj.image:
-            pics.append(obj.image.url)
+            pics.append(_resolve_image_field(obj.image))
         for extra in obj.extra_images.all().order_by('id'):
             if extra.image:
-                pics.append(extra.image.url)
+                pics.append(_resolve_image_field(extra.image))
         if not pics:
             if obj.image_url:
                 pics.append(obj.image_url)
