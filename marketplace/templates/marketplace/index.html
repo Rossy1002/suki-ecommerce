@@ -1882,6 +1882,85 @@
         #toast { position: fixed; bottom: 20px; right: 20px; background: var(--blue-dark); color: white; padding: 12px 20px; border-radius: 10px; font-size: 0.9rem; display: none; z-index: 999; }
         .hidden { display: none !important; }
         .modal-backdrop.hidden { display: none !important; pointer-events: none !important; }
+    
+        /* Mobile & Tablet Responsive Fixes */
+        .mobile-menu-btn {
+            display: none;
+            background: #1638a6;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 998;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* Tablet & Phone Breakpoint */
+        @media (max-width: 1024px) {
+            .mobile-menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            /* Gawing slide-out drawer ang sidebar */
+            aside.sidebar {
+                position: fixed !important;
+                top: 0;
+                left: -280px;
+                width: 260px !important;
+                height: 100vh !important;
+                z-index: 999;
+                transition: left 0.3s ease;
+                background: #ffffff;
+                box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+                overflow-y: auto;
+            }
+
+            aside.sidebar.open {
+                left: 0 !important;
+            }
+
+            /* Gawing full-width ang main workspace */
+            .main-area, .content-pad {
+                margin-left: 0 !important;
+                width: 100% !important;
+                max-width: 100vw !important;
+                padding: 16px !important;
+                box-sizing: border-box;
+            }
+
+            /* Para hindi maipit ang Shopping Cart at Orders tables */
+            table {
+                display: block;
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                white-space: nowrap;
+            }
+        }
+
+        /* Extra small screens (Phones) */
+        @media (max-width: 600px) {
+            header.topbar {
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 0.9rem 1rem !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -6979,6 +7058,43 @@
         }
     }
     sukiBootstrapAll();
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const sidebar = document.querySelector('#workspaceAppShell aside.sidebar');
+        const header = document.querySelector('#workspaceAppShell header.topbar');
+
+        if (sidebar && header) {
+            // Gumawa ng overlay
+            const overlay = document.createElement('div');
+            overlay.className = 'sidebar-overlay';
+            document.body.appendChild(overlay);
+
+            // Gumawa ng hamburger button
+            const menuBtn = document.createElement('button');
+            menuBtn.className = 'mobile-menu-btn';
+            menuBtn.innerHTML = '☰ Menu';
+            menuBtn.type = 'button';
+            header.prepend(menuBtn);
+
+            const toggleMenu = () => {
+                sidebar.classList.toggle('open');
+                overlay.classList.toggle('active');
+            };
+
+            menuBtn.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', toggleMenu);
+
+            // Isara ang sidebar kapag pumili na ng menu item sa phone/tablet
+            sidebar.querySelectorAll('a, button').forEach(item => {
+                item.addEventListener('click', () => {
+                    if (window.innerWidth <= 1024) {
+                        sidebar.classList.remove('open');
+                        overlay.classList.remove('active');
+                    }
+                });
+            });
+        }
+    });
 </script>
 </body>
 </html>

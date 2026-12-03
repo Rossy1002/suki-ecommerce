@@ -1,0 +1,1049 @@
+[
+{
+  "model": "marketplace.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$ekjeD5RJiPnTBJyKIdgNAj$SuPci6X08WsKvf7gHx275jjP8rsjVM17U6Cy4o82MBA=",
+    "last_login": "2026-11-20T14:21:59.970Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@suki.ph",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-17T16:03:07.812Z",
+    "role": "seller",
+    "suki_wallet_balance": "5000.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "CREATIVE DIGITAL SHOP",
+    "shop_logo": "",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "",
+    "phone_number": "",
+    "country": "Philippines",
+    "region": "",
+    "city": "",
+    "shop_or_bio": "Verified Suki Digital Member",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 6,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$169MXvU0Rpf4xbFN7fxg7K$D89L6x792uZxMMRggJERpigLRMu40HfrFJ9tnwfzfQw=",
+    "last_login": "2026-11-28T15:49:29.267Z",
+    "is_superuser": false,
+    "username": "mayadesigns",
+    "first_name": "Carla",
+    "last_name": "Dalma",
+    "email": "maya@suki.ph",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-20T15:51:58.471Z",
+    "role": "seller",
+    "suki_wallet_balance": "3384.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "Maya Design Studio",
+    "shop_tagline": "CANVA DESIGN SHOP",
+    "shop_logo": "shops/mayadesign_logo_Ig2uhcE.png",
+    "shop_banner": "shops/mayadesign_cover_EIfMcc2.png",
+    "shop_banner_url": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1200&q=80",
+    "gender": "",
+    "phone_number": "09604187977",
+    "country": "Philippines",
+    "region": "Gainza",
+    "city": "Sampaloc",
+    "shop_or_bio": "Helping creators launch with custom Canva & Notion templates. Thoughtful design systems for ambitious small businesses.",
+    "sales_count": 1247,
+    "followers_count": 890,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 7,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$KbCwrNPMT4YRwHe3u7aSXN$+7oCDhiTULn8Tybq25v1TQ7+QVxN5xl/9tPH9s9HNNE=",
+    "last_login": "2026-11-28T16:46:12.242Z",
+    "is_superuser": false,
+    "username": "aklatdigital",
+    "first_name": "Mary Blessie",
+    "last_name": "Toraldo",
+    "email": "aklat@suki.ph",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-20T15:51:59.046Z",
+    "role": "seller",
+    "suki_wallet_balance": "1749.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "Aklat Digital Press",
+    "shop_tagline": "DIGITAL BOOK SHOP",
+    "shop_logo": "shops/images_5.jfif",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=1200&q=80",
+    "gender": "Female",
+    "phone_number": "09123456789",
+    "country": "Philippines",
+    "region": "Camarines Sur",
+    "city": "Libmanan, Brgy. Zone 1",
+    "shop_or_bio": "Useful e-books, workbooks, and guided journals for Filipino freelancers, founders, and lifelong learners.",
+    "sales_count": 866,
+    "followers_count": 640,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 8,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$WXUrwL5jIoAZav8NVAEi0i$AYqH+d0j+V+pkLpu0LKY+AuFUy8Pj7oJFjvItf9GOyw=",
+    "last_login": "2026-11-28T16:46:26.086Z",
+    "is_superuser": false,
+    "username": "customer1",
+    "first_name": "Rossane",
+    "last_name": "Glovo",
+    "email": "rossane.glovo@unc.edu.ph",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-20T15:51:59.660Z",
+    "role": "customer",
+    "suki_wallet_balance": "2679.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "CREATIVE DIGITAL SHOP",
+    "shop_logo": "shops/images_6.jpeg",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "",
+    "phone_number": "09604187988",
+    "country": "Philippines",
+    "region": "Camarines Sur",
+    "city": "Gainza, Brgy. Sampaloc",
+    "shop_or_bio": "",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 9,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$mswRx2S8pZDBgFAeF2eAcR$GnT1rGHQ+S7CBXxTIteZN8tXOnjqdLQBeU2fjXR459Y=",
+    "last_login": "2026-11-26T19:24:12.508Z",
+    "is_superuser": false,
+    "username": "customer2",
+    "first_name": "Stephanie",
+    "last_name": "Merced",
+    "email": "customer2@suki.ph",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-20T15:52:00.224Z",
+    "role": "customer",
+    "suki_wallet_balance": "5000.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "CREATIVE DIGITAL SHOP",
+    "shop_logo": "",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "Female",
+    "phone_number": "09604287546",
+    "country": "Philippines",
+    "region": "Gainza",
+    "city": "",
+    "shop_or_bio": "Verified Suki Digital Member",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 10,
+  "fields": {
+    "password": "!wCQmMrtFrexIifXnutZ56HYbijh9MtLN8A9QSjq6",
+    "last_login": "2026-11-26T18:18:27.747Z",
+    "is_superuser": false,
+    "username": "mpalarcon_3186",
+    "first_name": "Marissa ",
+    "last_name": "Alarcon",
+    "email": "mpalarcon@gbox.ncf.edu.ph",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-26T10:26:43.650Z",
+    "role": "customer",
+    "suki_wallet_balance": "4888.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "CREATIVE DIGITAL SHOP",
+    "shop_logo": "",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "",
+    "phone_number": "",
+    "country": "Philippines",
+    "region": "",
+    "city": "",
+    "shop_or_bio": "",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 11,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$objuKqedmFxn0I2f3eexCz$xqF/3UPR8hOP71L0U90bJXgDlUxKbaApkRcPK/NRTTo=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "glovorossane",
+    "first_name": "ROSSANE",
+    "last_name": "GLOVO",
+    "email": "glovorossane@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-26T15:30:36.977Z",
+    "role": "customer",
+    "suki_wallet_balance": "5000.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "",
+    "shop_logo": "",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "Female",
+    "phone_number": "09604187977",
+    "country": "Philippines",
+    "region": "Gainza",
+    "city": "Sampaloc",
+    "shop_or_bio": "",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 12,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$s5366ROEP4SUrwQ8ErXEyB$S2C2VfLL4OGHMBAHjtBqpiq9P0JrdrDsoYZv7IGG8Ps=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "carla",
+    "first_name": "Carla",
+    "last_name": "DAlma",
+    "email": "carla@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-26T17:07:45.454Z",
+    "role": "customer",
+    "suki_wallet_balance": "5000.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "",
+    "shop_logo": "",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "Female",
+    "phone_number": "09604187977",
+    "country": "Philippines",
+    "region": "Gainza",
+    "city": "Sampaloc",
+    "shop_or_bio": "",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 13,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$hfaOFQNl6goF8dJsWpG03Q$y+Nsk2NeI68TzLxNK+rPq/M2AVVw/ki8hWRg5TfldkY=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "glovo",
+    "first_name": "ROSSANE",
+    "last_name": "GLOVO",
+    "email": "glovo@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-26T18:23:25.332Z",
+    "role": "customer",
+    "suki_wallet_balance": "5000.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "",
+    "shop_logo": "",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "Female",
+    "phone_number": "09097654390",
+    "country": "Philippines",
+    "region": "Gainza",
+    "city": "",
+    "shop_or_bio": "",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 14,
+  "fields": {
+    "password": "!FD6MTPplPqPRkptb5zBBbIGOwHtuB0mN84ryCeTr",
+    "last_login": "2026-11-26T18:41:48.249Z",
+    "is_superuser": false,
+    "username": "marissaalarcon12_9f08",
+    "first_name": "Maris",
+    "last_name": "Alarcon",
+    "email": "marissaalarcon12@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-26T18:35:08.260Z",
+    "role": "customer",
+    "suki_wallet_balance": "5000.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "CREATIVE DIGITAL SHOP",
+    "shop_logo": "",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "Female",
+    "phone_number": "09135467345",
+    "country": "Philippines",
+    "region": "Camarines Sur",
+    "city": "Gainza, Brgy. Camaligan",
+    "shop_or_bio": "",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 15,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$XZAgFs1wjA0vWgJVj7pguk$+ap095Rqd2jplibaUwcutuHXzIyFgnSWnNKEBk9tw50=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "gracey_734",
+    "first_name": "Grace",
+    "last_name": "Glovo",
+    "email": "gracey@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-26T18:46:49.308Z",
+    "role": "customer",
+    "suki_wallet_balance": "5000.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "",
+    "shop_logo": "",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "Female",
+    "phone_number": "0912546784",
+    "country": "Philippines",
+    "region": "Camarines Sur",
+    "city": "Gainza, Brgy. Dahilig",
+    "shop_or_bio": "",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 16,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$RO8OTjXvfMstBO2DLYTxXG$S19TFWZykmiHID8yPmN28gZ6AYKIekI7wWdcUykvbdU=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "gracey1_358",
+    "first_name": "Grace",
+    "last_name": "Glovo",
+    "email": "gracey1@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-26T18:46:59.074Z",
+    "role": "customer",
+    "suki_wallet_balance": "5000.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "",
+    "shop_logo": "",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "Female",
+    "phone_number": "0912546784",
+    "country": "Philippines",
+    "region": "Camarines Sur",
+    "city": "Gainza, Brgy. Dahilig",
+    "shop_or_bio": "",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 17,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$1CqE2UzvuRgh3UV7UrCqMF$QXUiC+HOmamlaxfsDgOnUpau6Qs26AtNC7gKmEUgNBM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "brian_9765",
+    "first_name": "Brain",
+    "last_name": "Glovo",
+    "email": "brian@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-26T18:54:09.631Z",
+    "role": "customer",
+    "suki_wallet_balance": "5000.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "",
+    "shop_logo": "",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "Male",
+    "phone_number": "09123456789",
+    "country": "Philippines",
+    "region": "Camarines Sur",
+    "city": "Gainza",
+    "shop_or_bio": "",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 18,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$nsCKHurI0Ic3KYA1HlA8P6$P67/TGdl+F7UChaj7R9DLmsk7QKmhrLH5eOtL7OaneM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "briana_2176",
+    "first_name": "Brain",
+    "last_name": "Glovo",
+    "email": "briana@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-26T18:54:45.491Z",
+    "role": "customer",
+    "suki_wallet_balance": "5000.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "",
+    "shop_logo": "",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "Male",
+    "phone_number": "09123456789",
+    "country": "Philippines",
+    "region": "Camarines Sur",
+    "city": "Gainza, Brgy. Sampaloc",
+    "shop_or_bio": "",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 19,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$MqmK5wEfX7pw3cLNRfUjn2$DDcqB7L5sc3FdxMgfrGuXIhCqYk3Hw2WMZ+2RdH2RjY=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "brian123_4088",
+    "first_name": "Brian",
+    "last_name": "Glovo",
+    "email": "brian123@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-26T19:00:11.329Z",
+    "role": "customer",
+    "suki_wallet_balance": "5000.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "",
+    "shop_logo": "",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "Male",
+    "phone_number": "09123456789",
+    "country": "Philippines",
+    "region": "Camarines Sur",
+    "city": "Gainza, Brgy. Loob",
+    "shop_or_bio": "",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.user",
+  "pk": 20,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$vCS5OLToL0ETk3K9X2cX41$B5YbIwgAXvrXiLtydM8k4YG8HpDDrGU+j2ov2RyjCKU=",
+    "last_login": "2026-11-26T19:06:50.730Z",
+    "is_superuser": false,
+    "username": "janey_1175",
+    "first_name": "Jane",
+    "last_name": "Burlagdan",
+    "email": "janey@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-26T19:06:50.084Z",
+    "role": "customer",
+    "suki_wallet_balance": "5000.00",
+    "saved_payment_method": "Suki Wallet",
+    "shop_name": "",
+    "shop_tagline": "",
+    "shop_logo": "",
+    "shop_banner": "",
+    "shop_banner_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80",
+    "gender": "Female",
+    "phone_number": "09134567892",
+    "country": "Philippines",
+    "region": "",
+    "city": "",
+    "shop_or_bio": "",
+    "sales_count": 0,
+    "followers_count": 120,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "marketplace.digitalproduct",
+  "pk": 5,
+  "fields": {
+    "seller": 6,
+    "title": "Burgundy Birthday Flipbook & Booklet Template",
+    "description": "A polished, fully editable booklet & flipbook resource for creators and personal milestones. Customize every color, font, image, and page size in free Canva—sent straight to your email.",
+    "whats_included": "• Editable Canva Booklet Link (All Print & Digital Sizes Included)\n• Front, Spread, and Back Cover Layout Templates\n• High-Resolution PDF Export & Printing Guide",
+    "category": "Canva Templates",
+    "price": "112.00",
+    "stock_licenses": 99,
+    "available_sizes": "A5 Booklet (5.8 x 8.3 in), A4 Magazine (8.3 x 11.7 in), US Letter (8.5 x 11 in), Square Flipbook (8 x 8 in)",
+    "image": "products/Burgundy_Birthday_Flipbook_1_23ac43c006_gBuTKlH_FLJiP3d.png",
+    "image_url": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800&q=80",
+    "image_url_2": "",
+    "image_url_3": "",
+    "download_link": "https://www.canva.com/templates/",
+    "is_draft": false,
+    "created_at": "2026-11-20T15:52:00.816Z"
+  }
+},
+{
+  "model": "marketplace.digitalproduct",
+  "pk": 6,
+  "fields": {
+    "seller": 6,
+    "title": "Digital Planner  WITH 25 TRACKERS",
+    "description": "Maximize Your Life with the Ultimate Digital Planner\r\n\r\nAre you tired of juggling multiple apps, sticky notes, and random notebooks to stay organized? The Ultimate Digital Planner is here to revolutionize the way you plan your life! Perfect for Filipinos who want to simplify their daily routines, this all-in-one planner is your go-to tool for achieving balance, productivity, and peace of mind.",
+    "whats_included": "• 120+ Editable Canva Post & Story Templates\n• Brand Color Palette & Font Pairing Sheet\n• Instant Email Delivery Link",
+    "category": "Canva Templates",
+    "price": "446.00",
+    "stock_licenses": 79,
+    "available_sizes": "Standard Digital",
+    "image": "products/Digital_Planner__WITH_25_TRACKERS.png",
+    "image_url": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
+    "image_url_2": "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80",
+    "image_url_3": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80",
+    "download_link": "https://www.canva.com/templates/",
+    "is_draft": false,
+    "created_at": "2026-11-20T15:52:00.822Z"
+  }
+},
+{
+  "model": "marketplace.digitalproduct",
+  "pk": 7,
+  "fields": {
+    "seller": 6,
+    "title": "30-PAGE PHOTO TEMPLATES | 1x1, 2x2, 2R-8R, INSTAX, STRIPS, PHOTOCARDS, & MORE",
+    "description": "About this product\r\nThese 𝗧𝗘𝗠𝗣𝗟𝗔𝗧𝗘𝗦 provide a professional touch to all your identification needs! 📦\r\n\r\n☑ 30 PAGES: GET ALL\r\n☑ EDITABLE CANVA TEMPLATES\r\n☑ RUSH ID | DRAG AND DROP\r\n☑ LIFETIME ACCESS\r\n☑ CANVA TEMPLATE: A4 PAPER\r\nFor best-quality photos: use photo paper.\r\n\r\n𝗧𝗘𝗠𝗣𝗟𝗔𝗧𝗘𝗦\r\n❪ 01-30 ❫ varied and organized layouts: 1×1, 2×2, 2R to 8R, passport, wallet size, instax polaroid-inspired (mini, square, wide), photostrips (single & double), and photocards.\r\n\r\n🧾 WHERE ARE MY FILES/TEMPLATES?\r\nUse the link sent to your email, check your spam folder, and open it with a compatible viewer.\r\n\r\n𝗡𝗢𝗧𝗘𝗦\r\n1. This is a digital product. No physical item will be shipped or delivered.\r\n2. Digital products are non-refundable.\r\n3. For personal use only. You may not claim this product as your own, nor redistribute, share, or resell it in any form without prior consent from the creator.",
+    "whats_included": "• Instant Canva Template / E-Book Access Link\n• High-Resolution Print & Digital Export Guide\n• Lifetime Commercial & Personal Use License",
+    "category": "Canva Templates",
+    "price": "149.00",
+    "stock_licenses": 999999,
+    "available_sizes": "Standard Digital",
+    "image": "products/30-PAGE_PHOTO_TEMPLATES__1x1_2x2_2R-8R_INSTAX_STRIPS_PHOTOCARDS__MORE.png",
+    "image_url": "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80",
+    "image_url_2": "",
+    "image_url_3": "",
+    "download_link": "https://www.canva.com/templates/",
+    "is_draft": false,
+    "created_at": "2026-11-20T15:52:00.828Z"
+  }
+},
+{
+  "model": "marketplace.digitalproduct",
+  "pk": 9,
+  "fields": {
+    "seller": 7,
+    "title": "Minimalist Daily Reflection Journal (Digital E-Book)",
+    "description": "90-day guided productivity and gratitude workbook for iPad GoodNotes or printable PDF.",
+    "whats_included": "• Instant Canva Template / E-Book Access Link\n• High-Resolution Print & Digital Export Guide\n• Lifetime Commercial & Personal Use License",
+    "category": "Digital Books",
+    "price": "199.00",
+    "stock_licenses": 119,
+    "available_sizes": "A5 Printable PDF, iPad Hyperlinked PDF",
+    "image": "products/1.png.webp",
+    "image_url": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=80",
+    "image_url_2": "",
+    "image_url_3": "",
+    "download_link": "https://suki.ph/downloads/reflection-journal.pdf",
+    "is_draft": false,
+    "created_at": "2026-11-20T15:52:00.838Z"
+  }
+},
+{
+  "model": "marketplace.digitalproduct",
+  "pk": 10,
+  "fields": {
+    "seller": 7,
+    "title": "Small Business Copywriting Guide E-Book",
+    "description": "High-converting product description and social media caption formulas for online sellers.",
+    "whats_included": "• Instant Canva Template / E-Book Access Link\n• High-Resolution Print & Digital Export Guide\n• Lifetime Commercial & Personal Use License",
+    "category": "Digital Books",
+    "price": "349.00",
+    "stock_licenses": 999999,
+    "available_sizes": "PDF + Bonus Swipe File",
+    "image": "",
+    "image_url": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=80",
+    "image_url_2": "",
+    "image_url_3": "",
+    "download_link": "https://suki.ph/downloads/copywriting-guide.pdf",
+    "is_draft": false,
+    "created_at": "2026-11-20T15:52:00.843Z"
+  }
+},
+{
+  "model": "marketplace.digitalproduct",
+  "pk": 11,
+  "fields": {
+    "seller": 6,
+    "title": "Personal Budget Planner",
+    "description": "‼️PLEASE READ BEFORE BUYING‼️\r\nTake full control of your personal, school, and business finances with this complete bundle of ready-to-use Google Sheets budget templates! No complicated formulas to build—just make a copy and start tracking your income and expenses right away.   \r\n\r\nWhat's Included in Your Google Drive Access:\r\n- Personal & Family Finance: Household Budget, Personal Monthly Budget, Weekly & Bi-Weekly Budget, and Simple Budget Trackers \r\n-Business & Work: Business Budget, Expense Report, Department Budget, Balance Sheet, and Annual Budget Sheets \r\n-Life & Events: College Student Budget and Wedding Budget Planner  \r\n\r\nKey Features:\r\n- 100% Editable in Google Sheets: Works on desktop, laptop, tablet, or mobile via the free Google Sheets app.\r\n- Beginner-Friendly Layout: Clean color-coded tables and built-in charts for easy expense monitoring.   \r\n- Instant Digital Delivery: You will receive the direct Google Drive folder link immediately after checkout.  \r\n\r\n How to Use:\r\n1. Open the Google Drive link sent to your email after purchase. \r\n2. Open the template you want to use.   \r\n3. Click File > Make a copy to save an editable version to your own Google Drive.  \r\n\r\nNote: This is a digital product. No physical item will be shipped.",
+    "whats_included": "• Instant Canva Template / E-Book Access Link\n• High-Resolution Print & Digital Export Guide\n• Lifetime Commercial & Personal Use License",
+    "category": "Spreadsheets & Trackers",
+    "price": "199.00",
+    "stock_licenses": 999999,
+    "available_sizes": "Standard Digital",
+    "image": "products/budget_panner.png",
+    "image_url": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
+    "image_url_2": "",
+    "image_url_3": "",
+    "download_link": "https://drive.google.com/drive/folders/0B1SeneF_Y9a1aE51dnkzTzRYQ2s?resourcekey=0-CfTONzXdMrdKItj7s5rGDA&usp=sharing",
+    "is_draft": false,
+    "created_at": "2026-11-24T18:17:36.586Z"
+  }
+},
+{
+  "model": "marketplace.digitalproduct",
+  "pk": 12,
+  "fields": {
+    "seller": 6,
+    "title": "Digibook Kit",
+    "description": "About this product\r\nResell Digital Products Even Without Experience!\r\n\r\n💡 What’s Inside:\r\n📹 3 Beginner-Friendly Video Lessons – Learn how to start reselling step-by-step\r\n🗓 14-Day Launch Blueprint – Your daily guide to kickstart in 2 weeks\r\n📔 DFY Digital Product Planner – Plan your content, offers & ideas\r\n📚 6 Busy Books – Fun, kid-friendly printables ready to sell\r\n📝 Aesthetic Planner Set – Customizable & resellable planners\r\n📊 Tracker Vault – Sales, habits, & finance trackers to use or sell\r\n🎨 Sticker Kit – Digital stickers for planners or resale\r\n\r\n🎁 Bonus: Lifetime Access to My Community & GC\r\n👉 Perfect for students, employees & beginners on a budget!",
+    "whats_included": "• Instant Canva Template / E-Book Access Link\n• High-Resolution Print & Digital Export Guide\n• Lifetime Commercial & Personal Use License",
+    "category": "E-books & Guides",
+    "price": "670.00",
+    "stock_licenses": 0,
+    "available_sizes": "Standard Digital",
+    "image": "products/OFFICIAL_26_K2_I_CREATIVES_dbd470ffa4.jpg",
+    "image_url": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
+    "image_url_2": "",
+    "image_url_3": "",
+    "download_link": "http://localhost:8000/media/digital_files/2cd641055a_Digibook_Kit.pdf",
+    "is_draft": false,
+    "created_at": "2026-11-25T05:01:05.806Z"
+  }
+},
+{
+  "model": "marketplace.digitalproduct",
+  "pk": 13,
+  "fields": {
+    "seller": 6,
+    "title": "How to Sell Digital Products 2026 eBook with Resell Rights MRR & PLR",
+    "description": "About this product\r\n\r\nDiscover how to sell digital products with this easy-to-read eBook, perfect for both beginners and experienced sellers. This guide teaches you how to start, grow, and scale your digital product business using simple and proven strategies.\r\n\r\nYou can resell this eBook as is or customize it, rebrand it, and sell it under your own name.\r\n\r\nWhat You’ll Learn:\r\n• Step-by-step guide to selling digital products\r\n• Beginner-friendly explanations\r\n• Advanced strategies for growing sales\r\n• Bonus tools and resources\r\n\r\nWhat’s Inside:\r\n• 14-Day Digital Product Selling Guide\r\n• 100 Digital Product Ideas\r\n• Done-for-you lead magnet\r\n• 500+ resellable eBooks\r\n• Canva templates for planners, branding, social media, courses, and more\r\n\r\nThis eBook helps you save time, avoid mistakes, build your brand, and increase income through digital products.\r\n\r\n📥 Instant download.",
+    "whats_included": "• Instant Canva Template / E-Book Access Link\n• High-Resolution Print & Digital Export Guide\n• Lifetime Commercial & Personal Use License",
+    "category": "E-books & Guides",
+    "price": "480.00",
+    "stock_licenses": 999999,
+    "available_sizes": "Standard Digital",
+    "image": "products/11_a9ed319ce7_DbziRUc.png",
+    "image_url": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
+    "image_url_2": "",
+    "image_url_3": "",
+    "download_link": "https://curly-space-enigma-q7644jvgpvp43997v-8000.app.github.dev/media/digital_files/d6a6076f8f_sample.pdf",
+    "is_draft": false,
+    "created_at": "2026-11-26T12:14:21.616Z"
+  }
+},
+{
+  "model": "marketplace.digitalproduct",
+  "pk": 14,
+  "fields": {
+    "seller": 6,
+    "title": "THE UNSAID - ( EBOOK )",
+    "description": "Instant digital download delivered via email.",
+    "whats_included": "• Instant Canva Template / E-Book Access Link\n• High-Resolution Print & Digital Export Guide\n• Lifetime Commercial & Personal Use License",
+    "category": "E-books & Guides",
+    "price": "199.00",
+    "stock_licenses": 999999,
+    "available_sizes": "Standard Digital",
+    "image": "products/page_tatlo_a5f859a9e5.png",
+    "image_url": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
+    "image_url_2": "",
+    "image_url_3": "",
+    "download_link": "https://curly-space-enigma-q7644jvgpvp43997v-8000.app.github.dev/media/digital_files/c11420b2be_sample_(1).pdf",
+    "is_draft": false,
+    "created_at": "2026-11-26T15:47:42.046Z"
+  }
+},
+{
+  "model": "marketplace.wishlist",
+  "pk": 9,
+  "fields": {
+    "customer": 10,
+    "product": 13,
+    "added_at": "2026-11-26T16:57:55.940Z"
+  }
+},
+{
+  "model": "marketplace.wishlist",
+  "pk": 11,
+  "fields": {
+    "customer": 8,
+    "product": 7,
+    "added_at": "2026-11-26T19:22:18.137Z"
+  }
+},
+{
+  "model": "marketplace.cartitem",
+  "pk": 2,
+  "fields": {
+    "customer": 9,
+    "product": 7,
+    "selected_size": "A4 Document",
+    "quantity": 1
+  }
+},
+{
+  "model": "marketplace.cartitem",
+  "pk": 3,
+  "fields": {
+    "customer": 9,
+    "product": 5,
+    "selected_size": "A5 Booklet (5.8 x 8.3 in)",
+    "quantity": 1
+  }
+},
+{
+  "model": "marketplace.cartitem",
+  "pk": 14,
+  "fields": {
+    "customer": 8,
+    "product": 12,
+    "selected_size": "Standard Digital",
+    "quantity": 2
+  }
+},
+{
+  "model": "marketplace.cartitem",
+  "pk": 15,
+  "fields": {
+    "customer": 10,
+    "product": 7,
+    "selected_size": "Standard Digital",
+    "quantity": 1
+  }
+},
+{
+  "model": "marketplace.cartitem",
+  "pk": 16,
+  "fields": {
+    "customer": 10,
+    "product": 14,
+    "selected_size": "Standard Digital",
+    "quantity": 1
+  }
+},
+{
+  "model": "marketplace.cartitem",
+  "pk": 25,
+  "fields": {
+    "customer": 8,
+    "product": 14,
+    "selected_size": "Standard Digital",
+    "quantity": 1
+  }
+},
+{
+  "model": "marketplace.cartitem",
+  "pk": 26,
+  "fields": {
+    "customer": 8,
+    "product": 5,
+    "selected_size": "A5 Booklet (5.8 x 8.3 in)",
+    "quantity": 1
+  }
+},
+{
+  "model": "marketplace.order",
+  "pk": 2,
+  "fields": {
+    "customer": 8,
+    "product": 7,
+    "selected_size": "A4 Document",
+    "quantity": 1,
+    "total_amount": "299.00",
+    "status": "DELIVERED",
+    "delivery_tracking_code": "SUKI-DIGI-266F9120",
+    "created_at": "2026-11-20T16:48:22.215Z"
+  }
+},
+{
+  "model": "marketplace.order",
+  "pk": 3,
+  "fields": {
+    "customer": 8,
+    "product": 9,
+    "selected_size": "A5 Printable PDF",
+    "quantity": 1,
+    "total_amount": "199.00",
+    "status": "DELIVERED",
+    "delivery_tracking_code": "SUKI-DIGI-3B7E62F3",
+    "created_at": "2026-11-25T03:06:31.245Z"
+  }
+},
+{
+  "model": "marketplace.order",
+  "pk": 4,
+  "fields": {
+    "customer": 8,
+    "product": 11,
+    "selected_size": "Standard Digital",
+    "quantity": 1,
+    "total_amount": "199.00",
+    "status": "DELIVERED",
+    "delivery_tracking_code": "SUKI-DIGI-0444925F",
+    "created_at": "2026-11-25T03:22:23.643Z"
+  }
+},
+{
+  "model": "marketplace.order",
+  "pk": 6,
+  "fields": {
+    "customer": 8,
+    "product": 13,
+    "selected_size": "Standard Digital",
+    "quantity": 1,
+    "total_amount": "480.00",
+    "status": "DELIVERED",
+    "delivery_tracking_code": "SUKI-DIGI-5E07DA00",
+    "created_at": "2026-11-26T12:17:41.062Z"
+  }
+},
+{
+  "model": "marketplace.order",
+  "pk": 7,
+  "fields": {
+    "customer": 8,
+    "product": 7,
+    "selected_size": "Standard Digital",
+    "quantity": 1,
+    "total_amount": "149.00",
+    "status": "DELIVERED",
+    "delivery_tracking_code": "SUKI-DIGI-1F0C1C3F",
+    "created_at": "2026-11-26T15:37:30.029Z"
+  }
+},
+{
+  "model": "marketplace.order",
+  "pk": 8,
+  "fields": {
+    "customer": 8,
+    "product": 6,
+    "selected_size": "Standard Digital",
+    "quantity": 1,
+    "total_amount": "446.00",
+    "status": "DELIVERED",
+    "delivery_tracking_code": "SUKI-DIGI-734A867E",
+    "created_at": "2026-11-26T15:49:27.042Z"
+  }
+},
+{
+  "model": "marketplace.order",
+  "pk": 9,
+  "fields": {
+    "customer": 8,
+    "product": 14,
+    "selected_size": "Standard Digital",
+    "quantity": 1,
+    "total_amount": "199.00",
+    "status": "DELIVERED",
+    "delivery_tracking_code": "SUKI-DIGI-3832ECE8",
+    "created_at": "2026-11-26T16:59:52.120Z"
+  }
+},
+{
+  "model": "marketplace.order",
+  "pk": 10,
+  "fields": {
+    "customer": 10,
+    "product": 5,
+    "selected_size": "A5 Booklet (5.8 x 8.3 in)",
+    "quantity": 1,
+    "total_amount": "112.00",
+    "status": "PENDING",
+    "delivery_tracking_code": "SUKI-DIGI-BC63C4E1",
+    "created_at": "2026-11-26T18:20:26.808Z"
+  }
+},
+{
+  "model": "marketplace.review",
+  "pk": 1,
+  "fields": {
+    "customer": 8,
+    "product": 5,
+    "rating": 5,
+    "comment": "Super dali i-edit sa Canva at kumpleto yung A5 at A4 booklet sizes! Sent agad sa email ko.",
+    "created_at": "2026-11-20T15:52:00.848Z"
+  }
+},
+{
+  "model": "marketplace.review",
+  "pk": 2,
+  "fields": {
+    "customer": 8,
+    "product": 7,
+    "rating": 5,
+    "comment": "Complete templates",
+    "created_at": "2026-11-25T06:35:33.781Z"
+  }
+},
+{
+  "model": "marketplace.supportticket",
+  "pk": 1,
+  "fields": {
+    "customer": 8,
+    "subject": "Issue accessing template link",
+    "message": "Kindly resend the working template link",
+    "resolved": false,
+    "created_at": "2026-11-25T03:47:16.698Z"
+  }
+},
+{
+  "model": "marketplace.productimage",
+  "pk": 15,
+  "fields": {
+    "product": 13,
+    "image": "products/12_0f3954e7d8_n1LYNbK.png",
+    "uploaded_at": "2026-11-26T12:14:49.171Z"
+  }
+},
+{
+  "model": "marketplace.productimage",
+  "pk": 16,
+  "fields": {
+    "product": 13,
+    "image": "products/13_ea2ab52ea1.png",
+    "uploaded_at": "2026-11-26T12:14:49.191Z"
+  }
+},
+{
+  "model": "marketplace.productimage",
+  "pk": 17,
+  "fields": {
+    "product": 7,
+    "image": "products/Photostrips_3ohspgf_EONsnZJ_30WAni2.png",
+    "uploaded_at": "2026-11-26T15:46:19.055Z"
+  }
+},
+{
+  "model": "marketplace.productimage",
+  "pk": 18,
+  "fields": {
+    "product": 7,
+    "image": "products/id_pictures_VyPSUKa_njvkXvU_2vYDisM.png",
+    "uploaded_at": "2026-11-26T15:46:19.060Z"
+  }
+},
+{
+  "model": "marketplace.productimage",
+  "pk": 19,
+  "fields": {
+    "product": 14,
+    "image": "products/THE_UNSAID_-__EBOOK__1.png",
+    "uploaded_at": "2026-11-26T15:47:42.052Z"
+  }
+},
+{
+  "model": "marketplace.productimage",
+  "pk": 20,
+  "fields": {
+    "product": 14,
+    "image": "products/THE_UNSAID_-__EBOOK_.png",
+    "uploaded_at": "2026-11-26T15:47:42.058Z"
+  }
+},
+{
+  "model": "marketplace.productimage",
+  "pk": 21,
+  "fields": {
+    "product": 9,
+    "image": "products/il_1588xN.5747668938_oqzs.webp",
+    "uploaded_at": "2026-11-26T16:41:46.579Z"
+  }
+},
+{
+  "model": "marketplace.productimage",
+  "pk": 24,
+  "fields": {
+    "product": 5,
+    "image": "products/1_370039dbf7_oFGQemE_DyBwlA4_MSdCKs3.png",
+    "uploaded_at": "2026-11-26T17:02:36.568Z"
+  }
+},
+{
+  "model": "marketplace.productimage",
+  "pk": 25,
+  "fields": {
+    "product": 5,
+    "image": "products/2_fb9ae8c00e_cEHKeHz_skfghuD_341Mp6t.png",
+    "uploaded_at": "2026-11-26T17:02:36.574Z"
+  }
+}
+]
